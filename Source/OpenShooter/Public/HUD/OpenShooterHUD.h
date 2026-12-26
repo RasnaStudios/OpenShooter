@@ -38,6 +38,9 @@ public:
     UPROPERTY(EditAnywhere, Category = "Widgets")
     TSubclassOf<UUserWidget> CharacterOverlayClass;
 
+    UPROPERTY(EditAnywhere, Category = "Widgets")
+    TSubclassOf<UUserWidget> AnnouncementClass;
+
 protected:
     virtual void BeginPlay() override;
 

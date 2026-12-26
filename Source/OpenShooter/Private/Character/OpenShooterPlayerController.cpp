@@ -95,11 +95,22 @@ void AOpenShooterPlayerController::OnMatchStateSet(FName NewState)
 {
     MatchState = NewState;
 
-    if (MatchState == MatchState::InProgress)
+    HUD = HUD == nullptr ? Cast<AOpenShooterHUD>(GetHUD()) : HUD;
+    if (MatchState == MatchState::WaitingPostMatch)
     {
-        HUD = HUD == nullptr ? Cast<AOpenShooterHUD>(GetHUD()) : HUD;
         if (HUD)
+        {
+            HUD->CharacterOverlay->SetVisibility(ESlateVisibility::Hidden);
+            HUD->Announcement->SetVisibility(ESlateVisibility::Visible);
+        }
+    }
+    else if (MatchState == MatchState::InProgress)
+    {
+        if (HUD)
+        {
             HUD->CharacterOverlay->SetVisibility(ESlateVisibility::Visible);
+            HUD->Announcement->SetVisibility(ESlateVisibility::Hidden);
+        }
     }
 }
 
